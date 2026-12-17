@@ -2281,7 +2281,7 @@ function panelConfig(){
 }
 function panelAuth(){
   return '<div class="gate-card">' +
-    '<h4>خطوة 2: حسابك</h4>' +
+    '<h4>حسابك</h4>' +
     '<div class="gate-tabs"><button data-tab="in" class="on">تسجيل دخول</button><button data-tab="up">حساب جديد</button></div>' +
     '<div class="field"><label>الإيميل</label><input class="inp" id="authEmail" type="email" dir="ltr" autocomplete="email"></div>' +
     '<div class="field"><label>كلمة المرور</label><input class="inp" id="authPass" type="password" dir="ltr" autocomplete="current-password"></div>' +
@@ -2289,7 +2289,7 @@ function panelAuth(){
     '<button class="btn btn-gold btn-block" id="authGo" data-mode="in">دخول</button>' +
     '<div style="height:8px"></div>' +
     '<button class="btn btn-ghost btn-block btn-sm" data-act="reconfig">تغيير رابط المشروع</button>' +
-    '<div class="gate-note" id="authNote">أول مرة؟ اختار "حساب جديد" واعمل حساب بإيميلك.</div>' +
+    '<div class="gate-note" id="authNote">أول مرة؟ اختار "حساب جديد" واكتب إيميلك وكلمة مرور تختارها. بياناتك بتتحفظ أونلاين، وتفضل موجودة لو غيّرت الموبايل أو مسحت البرنامج.</div>' +
     '</div>';
 }
 function wireGate(){
@@ -2311,7 +2311,7 @@ function wireGate(){
       var go = document.getElementById('authGo');
       go.setAttribute('data-mode', up ? 'up' : 'in');
       go.textContent = up ? 'إنشاء الحساب' : 'دخول';
-      document.getElementById('authNote').textContent = up ? 'هتستخدم نفس الإيميل والباسورد على أي جهاز تاني.' : 'أول مرة؟ اختار "حساب جديد" واعمل حساب بإيميلك.';
+      document.getElementById('authNote').textContent = up ? 'هتستخدم نفس الإيميل والباسورد على أي جهاز تاني.' : 'أول مرة؟ اختار "حساب جديد" واكتب إيميلك وكلمة مرور تختارها. بياناتك بتتحفظ أونلاين، وتفضل موجودة لو غيّرت الموبايل أو مسحت البرنامج.';
     });
   });
   var go = document.getElementById('authGo');
