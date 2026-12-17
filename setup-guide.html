@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل إعداد البرنامج السحابي - رجب الباجوري</title>
+<style>
+  :root{ --gold:#a9822a; --gold2:#c9a227; --ink:#16140f; --muted:#5f5949; --line:#e4ddc9; --bg:#f7f4ec; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:15px;line-height:1.85}
+  .page{max-width:820px;margin:0 auto;background:#fff;padding:0 0 40px}
+  header{background:#0b0b0b;color:#fff;padding:18px 26px;border-bottom:4px solid var(--gold2);display:flex;gap:16px;align-items:center}
+  header img{width:78px;height:78px;border-radius:12px;display:block}
+  header .t1{font-size:20px;font-weight:800;color:#e9cd7a}
+  header .t2{font-size:12px;color:#cfc7b2;margin-top:2px}
+  header .t3{font-size:12px;color:#e9cd7a;direction:ltr;text-align:right;margin-top:3px}
+  .body{padding:22px 26px}
+  h1{font-size:22px;margin:0 0 4px;color:#0b0b0b}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#0b0b0b}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:var(--gold2);color:#1a1405;font-size:14px;margin-inline-end:8px;vertical-align:middle}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px;padding-inline-start:22px}
+  li{margin-bottom:6px}
+  .box{background:#fdf8ea;border:1px solid #e8dfc8;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+  .box.warn{background:#fff6f6;border-color:#f0cccc}
+  .box.ok{background:#f2fbf6;border-color:#c9e9d8}
+  .box b{color:#8a6a1f}
+  code,kbd{background:#f1ece0;border:1px solid #e2d9c2;border-radius:6px;padding:1px 6px;font-size:13px;direction:ltr;display:inline-block}
+  .path{background:#0b0b0b;color:#e9cd7a;border-radius:8px;padding:8px 12px;direction:ltr;text-align:right;font-size:13.5px;margin:6px 0 10px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13.5px}
+  th{background:#c9a227;color:#231a02;padding:8px;text-align:right;border:1px solid #b8912f}
+  td{border:1px solid #e8dfc8;padding:8px;vertical-align:top}
+  tr:nth-child(even) td{background:#fdf8ea}
+  .foot{margin-top:26px;border-top:2px solid var(--gold2);padding-top:10px;font-size:12px;color:var(--muted);text-align:center}
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff}
+    .page{max-width:none;padding:0}
+    h2{break-after:avoid}
+    .box,table{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="icon-192.png" alt="">
+    <div style="flex:1">
+      <div class="t1">رجب الباجوري للاستيراد والتصدير</div>
+      <div class="t2">دليل إعداد البرنامج السحابي (مرة واحدة بس)</div>
+      <div class="t3">01033510024 - 01119922787 - 0225886701</div>
+    </div>
+  </header>
+
+  <div class="body">
+    <h1>خطوات ربط البرنامج بحسابك السحابي</h1>
+    <p class="lead">الخطوات دي بتتعمل مرة واحدة على أي جهاز، وبتاخد حوالي 10 دقايق. بعدها أي موبايل أو كمبيوتر تفتح منه البرنامج وتسجل دخول، هتلاقي كل الأصناف والفواتير والعملاء زي ما هما.</p>
+
+    <div class="box">
+      <b>قبل ما تبدأ:</b> محتاج إيميل بتستخدمه (يفضل إيميلك الشخصي)، وإنترنت. مفيش أي فلوس ومفيش كارت ائتمان، خطة Supabase المجانية كفاية جدًا لتاجر واحد.
+    </div>
+
+    <h2><span class="n">1</span>اعمل حساب على Supabase</h2>
+    <ul>
+      <li>افتح <code>supabase.com</code> واضغط <b>Start your project</b>.</li>
+      <li>سجل بحساب جوجل أو GitHub أو بالإيميل. لو بالإيميل، هتوصلك رسالة تأكيد افتحها.</li>
+    </ul>
+
+    <h2><span class="n">2</span>اعمل مشروع جديد</h2>
+    <ul>
+      <li>اضغط <b>New project</b>.</li>
+      <li><b>Name:</b> أي اسم، مثل <code>ragab-bagoury</code>.</li>
+      <li><b>Database Password:</b> البرنامج مش بيحتاجها، بس احفظها في مكان آمن لو ظهرت لك.</li>
+      <li><b>Region:</b> اختار أقرب مكان لمصر، زي <code>Frankfurt (eu-central-1)</code>.</li>
+      <li>اضغط <b>Create new project</b> واستنى دقيقة أو دقيقتين لحد ما المشروع يخلص تجهيز.</li>
+    </ul>
+
+    <h2><span class="n">3</span>شغّل ملف قاعدة البيانات (مرة واحدة)</h2>
+    <ul>
+      <li>من القائمة الجانبية للمشروع اختار <b>SQL Editor</b>.</li>
+      <li>اضغط <b>New query</b>.</li>
+      <li>افتح ملف <b>supabase-setup.sql</b> اللي جاي مع البرنامج، وانسخ محتواه كله، والصقه في الصفحة.</li>
+      <li>اضغط <b>Run</b> (أو Ctrl + Enter).</li>
+    </ul>
+    <div class="box ok"><b>علامة النجاح:</b> هتلاقي رسالة <code>Success. No rows returned</code>. لو ظهر أي خطأ أحمر، خد صورة الشاشة وابعتلي.</div>
+
+    <h2><span class="n">4</span>هات رابط المشروع والمفتاح</h2>
+    <p>البرنامج محتاج حاجتين بس من المشروع:</p>
+    <table>
+      <tr><th style="width:34%">الحاجة</th><th>بتلاقيها فين</th></tr>
+      <tr>
+        <td><b>Project URL</b><br><span style="font-size:12px;color:#5f5949">شكله: https://xxxx.supabase.co</span></td>
+        <td>من القائمة الجانبية: <b>Integrations</b> ← <b>Data API</b> ← خانة <b>Project URL</b>. أو من زرار <b>Connect</b> فوق.</td>
+      </tr>
+      <tr>
+        <td><b>API Key</b><br><span style="font-size:12px;color:#5f5949">شكله: sb_publishable_... أو eyJhbGci...</span></td>
+        <td>من القائمة الجانبية: <b>Settings</b> ← <b>API Keys</b> ← المفتاح اللي مكتوب عليه <b>Publishable key</b> (أو <b>anon public</b> في المشاريع القديمة).</td>
+      </tr>
+    </table>
+    <div class="box"><b>مهم:</b> خد المفتاح اللي اسمه Publishable أو anon، ومتبعتش المفتاح اللي اسمه <b>Secret</b> أو <b>service_role</b> لأي حد، ده مفتاح سري بيفتح كل حاجة.</div>
+
+    <h2><span class="n">5</span>اربط البرنامج</h2>
+    <ul>
+      <li>افتح رابط البرنامج على الموبايل أو الكمبيوتر.</li>
+      <li>اضغط <b>اربط حسابي السحابي</b>.</li>
+      <li>الصق <b>Project URL</b> في الخانة الأولى، و<b>API Key</b> في الخانة التانية، واضغط <b>حفظ واختبار الاتصال</b>.</li>
+      <li>لما يظهر <b>الاتصال تمام</b>، اختار <b>حساب جديد</b>، واكتب إيميلك وكلمة مرور (6 حروف على الأقل)، واضغط <b>إنشاء الحساب</b>.</li>
+    </ul>
+    <div class="box ok"><b>خلاص كده!</b> من دلوقتي أي جهاز تسجل منه دخول هيلاقي بياناتك. وكلمة المرور دي هي مفتاح حسابك، متنساهاش.</div>
+
+    <h2><span class="n">6</span>خطوة مستحسنة: اقفل تأكيد الإيميل</h2>
+    <p>لو مش عايز تتعب بتأكيد الإيميل كل مرة تعمل حساب:</p>
+    <ul>
+      <li>من القائمة الجانبية: <b>Authentication</b> ← <b>Sign In / Providers</b> (اسمها عند بعض الحسابات <b>Auth Providers</b>).</li>
+      <li>اضغط على <b>Email</b>، وشيل علامة <b>Confirm email</b>، واضغط <b>Save</b>.</li>
+    </ul>
+    <div class="box">لو سيبتها زي ما هي، عادي: لما تعمل حساب هتوصلك رسالة على الإيميل فيها لينك تأكيد، افتحه وبعدها سجل دخول.</div>
+
+    <h2><span class="n">7</span>حط البرنامج على شاشة الموبايل</h2>
+    <ul>
+      <li>افتح رابط البرنامج في Chrome على الأندرويد.</li>
+      <li>من قائمة النقط الثلاثة فوق: <b>Add to Home screen</b> / <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+      <li>هتلاقي أيقونة البرنامج على الشاشة، وتفتح زي أي تطبيق.</li>
+    </ul>
+
+    <h2>لو حصلت مشكلة</h2>
+    <table>
+      <tr><th style="width:38%">اللي بيظهر</th><th>الحل</th></tr>
+      <tr><td>مش قادر أوصل للمشروع</td><td>اتأكد إن رابط المشروع مكتوب كامل وبادئ بـ <code>https://</code>، وإنك نسخت المفتاح كله من غير مسافات.</td></tr>
+      <tr><td>الإيميل أو كلمة المرور غلط</td><td>جرب تعمل حساب جديد بنفس الإيميل لو أول مرة، أو راجع كلمة المرور.</td></tr>
+      <tr><td>لازم تفعّل الإيميل الأول</td><td>افتح الرسالة اللي وصلتك واضغط لينك التأكيد، أو اعمل خطوة 6.</td></tr>
+      <tr><td>الحالة "غير متصل"</td><td>البرنامج شغال عادي بالبيانات اللي على الجهاز، وأول ما النت يرجع هيزامن لوحده. تقدر تضغط على النقطة اللي فوق وتختار "مزامنة الآن".</td></tr>
+      <tr><td>المشروع وقف (Paused)</td><td>Supabase بيوقف المشاريع المجانية لو مفيش استخدام لفترة. افتح لوحة المشروع واضغط <b>Restore project</b>، والبيانات بترجع زي ما هي.</td></tr>
+    </table>
+
+    <div class="box warn"><b>ملاحظة أمان:</b> البيانات بتتخزن في مشروعك إنت، ومحدش بيشوفها غير حسابك. المفتاح اللي بتحطه مفتاح عام (public) وده طبيعي، والصلاحيات متظبطة في قاعدة البيانات بحيث كل حساب يشوف بياناته هو بس.</div>
+
+    <div class="foot">رجب الباجوري للاستيراد والتصدير · دليل إعداد البرنامج السحابي</div>
+  </div>
+</div>
+</body>
+</html>
