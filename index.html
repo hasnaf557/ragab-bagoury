@@ -22,7 +22,7 @@ var LOGO_DATA_URL = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUD
 
 <!-- ====== إعدادات السحابة: بتتملى تلقائياً لما المشروع يتربط ====== -->
 <script>
-var CLOUD_CONFIG = { url: "", key: "" };
+var CLOUD_CONFIG = { url: "https://wtzytemmydzsuctkwcuv.supabase.co", key: "sb_publishable_QMAsGrZtGLNoRo9sNeznPQ_QFddm-Q-" };
 </script>
 
 <style>
@@ -2359,7 +2359,7 @@ function saveCfgFromForm(){
   if (!k || k.length < 20){ msg.textContent = 'المفتاح شكله غلط'; return; }
   msg.textContent = 'بنجرب الاتصال...';
   C.cfg = {url:u, key:k};
-  fetchJson(u + '/rest/v1/', {method:'GET', headers:{'apikey':k, 'Authorization':'Bearer '+k}})
+  fetchJson(u + '/auth/v1/health', {method:'GET', headers:{'apikey':k}})
     .then(function(){
       saveC();
       msg.className = 'gate-msg ok';
